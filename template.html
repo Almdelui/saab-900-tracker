@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saab 900 Turbo · rastreador diario</title>
+<style>
+:root{--paper:#f4f1ea;--ink:#141414;--muted:#6b675f;--line:#d8d2c4;--red:#c0392b;--card:#fbf9f4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 20px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:.98;letter-spacing:-.02em;margin:0 0 12px}
+h1 em{font-style:italic;color:var(--red)}
+.lede{max-width:620px;margin:0 0 22px;color:#2c2a26}
+.stats{display:flex;gap:26px;flex-wrap:wrap;padding-bottom:24px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.stats b{display:block;font-family:Georgia,serif;font-size:24px;letter-spacing:0;color:var(--ink);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding:30px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.card.nuevo{border-color:var(--red)}
+.ph{position:relative;aspect-ratio:4/3;background:#e7e2d6;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;background:#e7e2d6}
+.ref{position:absolute;left:0;bottom:0;background:rgba(20,20,20,.65);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px}
+.ph.sin{display:flex;align-items:center;justify-content:center}
+.ph.sin span{font-family:Georgia,serif;font-size:56px;color:#cfc7b6}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.flag{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.badge{background:var(--red);color:#fff;font-family:ui-monospace,Menlo,monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px}
+h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:0 0 4px;line-height:1.2}
+.meta{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.price{font-family:Georgia,serif;font-size:25px;margin-bottom:10px}
+.body p{font-size:14px;color:#3c3934;margin:0 0 14px;flex:1}
+a{font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--red);padding-bottom:3px;align-self:flex-start}
+a:hover{color:var(--red)}
+section{padding-top:34px}
+h2{font-family:Georgia,serif;font-weight:400;font-size:clamp(22px,3vw,30px);margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 8px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 60px;font-size:12.5px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:760px}
+@media(max-width:640px){header{padding:28px 0 14px}.grid{padding-top:20px}}
+</style></head><body><div class="wrap">
+<header>
+  <p class="eyebrow">Rastreador diario · actualizado el {{DATE}}</p>
+  <h1>Saab 900 Turbo<br><em>lo que hay, cada mañana</em></h1>
+  <p class="lede">Tres puertas, turbo y volante a la izquierda. Sin descapotables ni proyectos de carreras. La página se rehace cada día con lo nuevo que aparece en España y en los países de importación fácil.</p>
+  <div class="stats"><div><b>{{TOTAL}}</b>unidades vivas</div><div><b>{{NEW}}</b>nuevas hoy</div><div><b>{{ES}}</b>en España</div><div><b>{{CHEAP}}</b>la más barata</div></div>
+</header>
+<section><h2>En venta ahora</h2><p class="sub">Ordenadas de más barata a más cara. Las marcadas en rojo son de hoy.</p><div class="grid">
+{{CARDS}}
+</div></section>
+<footer><p><strong>Cómo se hace.</strong> Cada mañana reviso Milanuncios, coches.net, Subito, Leboncoin, mobile.de, AutoScout24, AutoTrader NL, Marktplaats, Car and Classic, Classic Trader, Catawiki, Bilweb, Blocket, el foro del Saabklubben y el Club Saab España. Lo que ya está en la lista no se repite y lo que desaparece se retira.</p><p>Precios y disponibilidad son los publicados en la fecha indicada. Las fotos pertenecen a los anuncios originales.</p></footer>
+</div></body></html>
