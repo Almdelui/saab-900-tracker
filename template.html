@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saab 900 Turbo · rastreador diario</title>
-<meta name="description" content="Saab 900 Turbo clásicos en venta en Europa, comprobados uno a uno cada mañana.">
+<title>Saab 900 Turbo y 9000 Aero · rastreador diario</title>
+<meta name="description" content="Saab 900 Turbo y 9000 Aero en venta en Europa, comprobados uno a uno cada mañana.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -53,25 +53,76 @@ h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:16.5px;lette
 footer{border-top:1px solid rgba(244,246,245,.12);margin-top:46px;padding:24px 0 60px;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.06em;line-height:1.9;color:rgba(244,246,245,.45)}
 footer strong{color:var(--mint);font-weight:400}
 @media(max-width:700px){.hero{padding-top:16px}.nums{gap:22px}.sectionhead .sub{display:none}h1{letter-spacing:-.03em}}
+
+.pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 30px}
+.picklab{font-family:"JetBrains Mono",monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--clear);opacity:.45}
+.switch{display:inline-flex;border:1px solid rgba(244,246,245,.16);background:#08150F;padding:4px;gap:4px}
+.switch button{appearance:none;background:transparent;border:0;color:var(--clear);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:10px 15px;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;transition:background .16s ease,color .16s ease}
+.switch button:hover{background:rgba(46,196,155,.09)}
+.switch button[aria-selected="true"]{background:var(--mint);color:var(--ink)}
+.switch button b{font-weight:400;font-size:8.5px;opacity:.65}
+.switch button:focus-visible{outline:1px solid var(--mint);outline-offset:2px}
+.model[hidden]{display:none}
+@media(max-width:520px){.switch{width:100%}.switch button{flex:1;justify-content:center;padding:11px 8px}}
 </style></head><body>
 <div class="grain"></div>
 <div class="wrap">
 <header class="hero">
   <svg class="tread" viewBox="0 0 140 140" aria-hidden="true"><g fill="#2EC49B" transform="rotate(-14 70 70)"><rect x="16" y="6" width="16" height="128" rx="2"/><rect x="40" y="-2" width="16" height="144" rx="2"/><rect x="64" y="6" width="16" height="128" rx="2"/><rect x="88" y="-2" width="16" height="144" rx="2"/><rect x="112" y="6" width="16" height="128" rx="2"/></g></svg>
-  <div class="topbar"><span><span class="dot"></span>Saab 900 · rastreador</span><span>{{DATE}}</span></div>
-  <h1>Saab 900<br><span>Turbo.</span></h1>
+  <div class="topbar"><span><span class="dot"></span>Saab · rastreador</span><span>{{DATE}}</span></div>
+  <h1 id="hero">Saab 900<br><span>Turbo.</span></h1>
   <p class="tag">Compruébalo antes de comprar · se rehace cada mañana</p>
+  <div class="pick"><span class="picklab">Elige modelo</span>
+    <div class="switch" role="tablist" aria-label="Modelo">
+      <button type="button" role="tab" id="tab900" aria-selected="true" aria-controls="m900" data-m="900">900 Turbo <b>{{TOTAL}}</b></button>
+      <button type="button" role="tab" id="tab9000" aria-selected="false" aria-controls="m9000" data-m="9000">9000 Aero <b>5</b></button>
+    </div>
+  </div>
   <div class="nums"><div><b>{{TOTAL}}</b><span>unidades vivas</span></div><div><b>{{NEW}}</b><span>nuevas hoy</span></div><div><b>{{ES}}</b><span>en España</span></div><div><b>{{CHEAP}}</b><span>la más barata</span></div></div>
 </header>
 <main>
-  <div class="sectionhead"><h2>En venta ahora</h2><div class="sub">Comprobadas hoy · ordenadas por precio</div></div>
-  <div class="rule"></div>
-  <div class="grid">
+  <section class="model" id="m900" role="tabpanel" aria-labelledby="tab900">
+    <div class="sectionhead"><h2>900 Turbo en venta</h2><div class="sub">Comprobadas hoy · ordenadas por precio</div></div>
+    <div class="rule"></div>
+    <div class="grid">
 {{CARDS}}
-  </div>
+    </div>
+  </section>
+  <section class="model" id="m9000" role="tabpanel" aria-labelledby="tab9000" hidden>
+    <div class="sectionhead"><h2>9000 Aero en venta</h2><div class="sub">Aero de fábrica · 1991-1998 · ordenados por precio</div></div>
+    <div class="rule"></div>
+    <div class="grid">
+<article class="card nuevo"><a class="shot" href="https://www.kleinanzeigen.de/s-anzeige/saab-9000-aero-hirsch-performance/3414930603-216-7138" target="_blank" rel="noopener"><img src="images/a9000-de93.jpg" alt="9000 Aero Hirsch" loading="lazy" onerror="this.closest('.shot').classList.add('noimg');this.remove()"><span class="idx">1</span><span class="tagnew">Nuevo</span><span class="ph-year">1993</span></a><div class="info"><div class="kicker">Alemania · Kleinanzeigen</div><h3>9000 Aero Hirsch</h3><div class="spec">1993 · 462.000 km</div><div class="price">6.900 €<small>precio negociable</small></div><p>Hirsch Performance de 1993, origen suizo y papeles alemanes, con 462.000 km. Sale de una colección privada con muchos recambios y sin garantía.</p><a class="cta" href="https://www.kleinanzeigen.de/s-anzeige/saab-9000-aero-hirsch-performance/3414930603-216-7138" target="_blank" rel="noopener">Ver anuncio <span>↗</span></a></div></article>
+<article class="card nuevo"><a class="shot" href="https://www.leboncoin.fr/ad/voitures/3250427527" target="_blank" rel="noopener"><img src="images/a9000-fr.jpg" alt="9000 Aero 225 cv" loading="lazy" onerror="this.closest('.shot').classList.add('noimg');this.remove()"><span class="idx">2</span><span class="tagnew">Nuevo</span><span class="ph-year">1995</span></a><div class="info"><div class="kicker">Francia · Leboncoin</div><h3>9000 Aero 225 cv</h3><div class="spec">1995 · 256.400 km</div><div class="price">9.900 €</div><p>Aero de 1995 con 256.400 km y tercer dueño. ITV pasada, muchas facturas y sin corrosión; se vende en Montauban.</p><a class="cta" href="https://www.leboncoin.fr/ad/voitures/3250427527" target="_blank" rel="noopener">Ver anuncio <span>↗</span></a></div></article>
+<article class="card nuevo"><a class="shot" href="https://www.classic-trader.com/uk/cars/listing/saab/9000/9000-cs-turbo-aero/1993/265035" target="_blank" rel="noopener"><img src="images/a9000-nl.jpg" alt="9000 CS Turbo Aero" loading="lazy" onerror="this.closest('.shot').classList.add('noimg');this.remove()"><span class="idx">3</span><span class="tagnew">Nuevo</span><span class="ph-year">1993</span></a><div class="info"><div class="kicker">Países Bajos · Classic Trader</div><h3>9000 CS Turbo Aero</h3><div class="spec">1993 · 187.469 km</div><div class="price">14.400 €<small>12.429 £ · cambio aprox.</small></div><p>CS Turbo Aero de 1993 con 187.469 km y 224 cv, en venta en Baan Classics (Hengelo). Unidad entera y bien conservada.</p><a class="cta" href="https://www.classic-trader.com/uk/cars/listing/saab/9000/9000-cs-turbo-aero/1993/265035" target="_blank" rel="noopener">Ver anuncio <span>↗</span></a></div></article>
+<article class="card nuevo"><a class="shot" href="https://www.kleinanzeigen.de/s-anzeige/saab-9000-aero-turbo/3555900254-216-9507" target="_blank" rel="noopener"><img src="images/a9000-de96.jpg" alt="9000 Aero Turbo" loading="lazy" onerror="this.closest('.shot').classList.add('noimg');this.remove()"><span class="idx">4</span><span class="tagnew">Nuevo</span><span class="ph-year">1996</span></a><div class="info"><div class="kicker">Alemania · Kleinanzeigen</div><h3>9000 Aero Turbo</h3><div class="spec">1996 · 256.100 km</div><div class="price">14.500 €<small>precio negociable</small></div><p>Azul Le Mans, 256.100 km y mantenimiento de octubre de 2026. Motor y caja finos, con defectos menores y el embrague pidiendo unos 2.000 €.</p><a class="cta" href="https://www.kleinanzeigen.de/s-anzeige/saab-9000-aero-turbo/3555900254-216-9507" target="_blank" rel="noopener">Ver anuncio <span>↗</span></a></div></article>
+<article class="card nuevo"><a class="shot" href="https://suchen.mobile.de/auto-inserat/saab-9000-aero-hamburg/453882313.html" target="_blank" rel="noopener"><img src="images/a9000-de98.jpg" alt="9000 Aero 280 cv" loading="lazy" onerror="this.closest('.shot').classList.add('noimg');this.remove()"><span class="idx">5</span><span class="tagnew">Nuevo</span><span class="ph-year">1998</span></a><div class="info"><div class="kicker">Alemania · mobile.de</div><h3>9000 Aero 280 cv</h3><div class="spec">1998 · 167.622 km</div><div class="price">25.900 €</div><p>Aero de 1998 con 167.622 km, Maptun etapa 6 y 280 cv homologados. Frenos Porsche delante, roscada H&R a medida e instrumentación SAAB/VDO.</p><a class="cta" href="https://suchen.mobile.de/auto-inserat/saab-9000-aero-hamburg/453882313.html" target="_blank" rel="noopener">Ver anuncio <span>↗</span></a></div></article>
+    </div>
+  </section>
 </main>
 <footer>
   <p><strong>FUENTES</strong> Milanuncios · coches.net · Subito · Leboncoin · mobile.de · AutoScout24 · AutoTrader NL · Marktplaats · Car and Classic · Classic Trader · Catawiki · Bilweb · Blocket · Saabklubben · Club Saab España</p>
   <p>Solo se publica lo que abre y existe en la fecha indicada: cada enlace se comprueba antes de publicar y lo que se retira desaparece de la lista. Las fotos pertenecen a los anuncios originales.</p>
 </footer>
-</div></body></html>
+<script>
+(function(){
+  var HERO={ '900':'Saab 900<br><span>Turbo.</span>', '9000':'Saab 9000<br><span>Aero.</span>' };
+  var base=[].map.call(document.querySelectorAll('#m900')&&document.querySelectorAll('.nums b'),function(b){return b.textContent});
+  var NUM={ '900':base, '9000':['5','5','0','6.900 €'] };
+  var tabs=[].slice.call(document.querySelectorAll('.switch button'));
+  function go(m){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.m===m ? 'true':'false'); });
+    ['900','9000'].forEach(function(k){
+      var sec=document.getElementById('m'+k); if(sec) sec.hidden = (k!==m);
+      if(k===m){ document.getElementById('hero').innerHTML=HERO[k];
+        var bs=document.querySelectorAll('.nums b');
+        NUM[k].forEach(function(v,i){ if(bs[i]) bs[i].textContent=v; });
+      }
+    });
+    document.body.dataset.model=m;
+    if(history.replaceState) history.replaceState(null,'', m==='9000'?'#9000':'#');
+  }
+  tabs.forEach(function(t){ t.addEventListener('click',function(){ go(t.dataset.m); }); });
+  if(location.hash==='#9000') go('9000');
+})();
+</script></div></body></html>
