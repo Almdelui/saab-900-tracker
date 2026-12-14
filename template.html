@@ -64,6 +64,15 @@ footer strong{color:var(--mint);font-weight:400}
 .switch button:focus-visible{outline:1px solid var(--mint);outline-offset:2px}
 .model[hidden]{display:none}
 @media(max-width:520px){.switch{width:100%}.switch button{flex:1;justify-content:center;padding:11px 8px}}
+</style><style id="likes">
+.card{position:relative}
+.like{position:absolute;top:9px;right:9px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(244,246,245,.28);background:rgba(6,17,14,.72);color:#93a7a0;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;transition:color .15s ease,border-color .15s ease,background .15s ease}
+.like:hover{color:#cfe3dc;border-color:rgba(244,246,245,.5)}
+.like[aria-pressed="true"]{color:#2EC49B;border-color:#2EC49B;background:rgba(46,196,155,.16)}
+.like:focus-visible{outline:1px solid #2EC49B;outline-offset:2px}
+.likehint{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.06em;color:var(--clear);opacity:.5;margin:-14px 0 26px}
+.likehint b{color:var(--mint);font-weight:400}
+.empty{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--clear);opacity:.55;padding:30px 0 10px}
 </style></head><body>
 <div class="grain"></div>
 <div class="wrap">
@@ -77,8 +86,10 @@ footer strong{color:var(--mint);font-weight:400}
       <button type="button" role="tab" id="tab900" aria-selected="true" aria-controls="m900" data-m="900">900 Turbo <b>{{N900}}</b></button>
       <button type="button" role="tab" id="tab9000" aria-selected="false" aria-controls="m9000" data-m="9000">9000 Aero <b>{{N9000}}</b></button>
       <button type="button" role="tab" id="tabint" aria-selected="false" aria-controls="mint" data-m="int">Con carácter <b>{{NINT}}</b></button>
+      <button type="button" role="tab" id="tablike" aria-selected="false" aria-controls="mlike" data-m="like">Me gusta <b>0</b></button>
     </div>
   </div>
+  <p class="likehint">Pulsa <b>&#9829;</b> en una ficha para guardarla en «Me gusta»</p>
   <div class="nums"><div><b>{{N900}}</b><span>unidades vivas</span></div><div><b>{{NEW}}</b><span>nuevas hoy</span></div><div><b>{{ES}}</b><span>en España</span></div><div><b>{{CHEAP}}</b><span>la más barata</span></div></div>
 </header>
 <main>
@@ -104,6 +115,11 @@ footer strong{color:var(--mint);font-weight:400}
 {{CARDSINT}}
     </div>
   </section>
+  <section class="model" id="mlike" role="tabpanel" aria-labelledby="tablike" hidden>
+    <div class="sectionhead"><h2>Tus favoritos</h2><div class="sub">Guardados en este navegador · pulsa el corazón en cualquier ficha</div></div>
+    <div class="rule"></div>
+    <div class="grid" id="likegrid"><p class="empty">Todavía no has marcado ninguno. Pulsa el corazón en cualquier ficha y aparecerá aquí.</p></div>
+  </section>
 </main>
 <footer>
   <p><strong>FUENTES</strong> Milanuncios · coches.net · Subito · Leboncoin · mobile.de · AutoScout24 · AutoTrader NL · Marktplaats · Car and Classic · Classic Trader · Catawiki · Bilweb · Blocket · Saabklubben · Club Saab España</p>
@@ -111,23 +127,60 @@ footer strong{color:var(--mint);font-weight:400}
 </footer>
 <script>
 (function(){
-  var HERO={ '900':'Saab 900<br><span>Turbo.</span>', '9000':'Saab 9000<br><span>Aero.</span>', 'int':'Coches<br><span>con carácter.</span>' };
-  var base=[].map.call(document.querySelectorAll('#m900')&&document.querySelectorAll('.nums b'),function(b){return b.textContent});
-  var NUM={ '900':base, '9000':['5','5','0','6.900 €'], 'int':['11','11','0','6.500 €'] };
+  var HERO={'900':'Saab 900<br><span>Turbo.</span>','9000':'Saab 9000<br><span>Aero.</span>','int':'Coches<br><span>con carácter.</span>','like':'Los que te<br><span>gustan.</span>'};
+  var base=[].map.call(document.querySelectorAll('.nums b'),function(b){return b.textContent});
+  var NUM={'900':base,'9000':['5','5','0','6.900 €'],'int':['21','11','0','5.990 €'],'like':['0','favoritos','—','—']};
+  var ORDER=['900','9000','int','like'];
   var tabs=[].slice.call(document.querySelectorAll('.switch button'));
+  var KEY='carLikes';
+  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function write(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var liked=read();
+  function keyOf(a){var l=a.querySelector('.cta');return l?l.getAttribute('href'):''}
+  var pool=[].slice.call(document.querySelectorAll('#m900 article.card, #m9000 article.card, #mint article.card'));
+  function paint(){
+    var tb=document.querySelector('#tablike b'); if(tb) tb.textContent=liked.length;
+    var grid=document.getElementById('likegrid'); if(grid){
+      if(!liked.length){grid.innerHTML='<p class="empty">Todavía no has marcado ninguno. Pulsa el corazón en cualquier ficha y aparecerá aquí.</p>';}
+      else{
+        grid.innerHTML='';
+        pool.forEach(function(a){ if(liked.indexOf(keyOf(a))>-1){ var c=a.cloneNode(true); var b=c.querySelector('.like'); if(b) b.remove(); grid.appendChild(c);} });
+        [].slice.call(grid.querySelectorAll('.idx')).forEach(function(x,i){x.textContent=i+1});
+      }
+    }
+    var sel=document.querySelector('.switch button[aria-selected="true"]');
+    if(sel && sel.dataset.m==='like'){ var bs=document.querySelectorAll('.nums b'); if(bs[0]) bs[0].textContent=liked.length; }
+  }
   function go(m){
     tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.m===m ? 'true':'false'); });
-    ['900','9000','int'].forEach(function(k){
-      var sec=document.getElementById('m'+k); if(sec) sec.hidden = (k!==m);
-      if(k===m){ document.getElementById('hero').innerHTML=HERO[k];
-        var bs=document.querySelectorAll('.nums b');
-        NUM[k].forEach(function(v,i){ if(bs[i]) bs[i].textContent=v; });
-      }
-    });
+    ORDER.forEach(function(k){ var sec=document.getElementById('m'+k); if(sec) sec.hidden=(k!==m); });
+    document.getElementById('hero').innerHTML=HERO[m]||HERO['900'];
+    var nums=(m==='like')?[String(liked.length),'favoritos','—','—']:(NUM[m]||NUM['900']);
+    var bs=document.querySelectorAll('.nums b');
+    nums.forEach(function(v,i){ if(bs[i]) bs[i].textContent=v; });
     document.body.dataset.model=m;
-    if(history.replaceState) history.replaceState(null,'', m==='9000'?'#9000':(m==='int'?'#caracter':'#'));
+    if(m==='like') paint();
+    if(history.replaceState) history.replaceState(null,'', m==='9000'?'#9000':(m==='int'?'#caracter':(m==='like'?'#gustos':'')));
   }
+  pool.forEach(function(a){
+    var k=keyOf(a); if(!k) return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='like'; b.innerHTML='&#9829;';
+    b.setAttribute('aria-label','Me gusta'); b.title='Me gusta';
+    b.setAttribute('aria-pressed', liked.indexOf(k)>-1?'true':'false');
+    b.addEventListener('click',function(ev){
+      ev.preventDefault(); ev.stopPropagation();
+      var on=b.getAttribute('aria-pressed')==='true';
+      b.setAttribute('aria-pressed', on?'false':'true');
+      liked = on ? liked.filter(function(x){return x!==k}) : liked.concat([k]);
+      write(liked); paint();
+    });
+    a.appendChild(b);
+  });
   tabs.forEach(function(t){ t.addEventListener('click',function(){ go(t.dataset.m); }); });
-  if(location.hash==='#9000') go('9000'); if(location.hash==='#caracter') go('int');
+  window.__go=go;
+  paint();
+  var h=location.hash;
+  if(h==='#9000') go('9000'); else if(h==='#caracter') go('int'); else if(h==='#gustos') go('like');
 })();
 </script></div></body></html>
