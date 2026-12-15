@@ -64,7 +64,7 @@ footer strong{color:var(--mint);font-weight:400}
 .switch button:focus-visible{outline:1px solid var(--mint);outline-offset:2px}
 .model[hidden]{display:none}
 @media(max-width:520px){.switch{width:100%}.switch button{flex:1;justify-content:center;padding:11px 8px}}
-</style><style id="likes">
+#likegrid .card.gone{display:block;border:1px dashed rgba(255,255,255,.28)}#likegrid .card.gone .info{padding:20px}</style><style id="likes">
 .card{position:relative}
 .like{position:absolute;top:9px;right:9px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid rgba(244,246,245,.28);background:rgba(6,17,14,.72);color:#93a7a0;font-size:15px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;transition:color .15s ease,border-color .15s ease,background .15s ease}
 .like:hover{color:#cfe3dc;border-color:rgba(244,246,245,.5)}
@@ -200,20 +200,51 @@ footer strong{color:var(--mint);font-weight:400}
   var ORDER=['900','9000','int','like'];
   var tabs=[].slice.call(document.querySelectorAll('.switch button'));
   var KEY='carLikes';
-  function read(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+  function norm(u){try{var x=String(u||'').trim().split('#')[0].split('?')[0].replace(/\/+$/,'').replace(/^https?:\/\/www\./i,'https://');return x.toLowerCase()}catch(e){return ''}}
+  function read(){
+    var raw=[];try{raw=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){raw=[]}
+    if(!Array.isArray(raw))raw=[];
+    var out=[],seen={};
+    raw.forEach(function(it){
+      var u=(it&&typeof it==='object')?(it.u||it.url||''):String(it||'');
+      var n=norm(u); if(!n||seen[n])return; seen[n]=1;
+      out.push((it&&typeof it==='object')?{u:u,t:it.t||'',p:it.p||'',k:it.k||'',n:n}:{u:u,t:'',p:'',k:'',n:n});
+    });
+    return out;
+  }
   function write(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
   var liked=read();
-  function keyOf(a){var l=a.querySelector('.cta');return l?l.getAttribute('href'):''}
+  function keyOf(a){var l=a.querySelector('.cta')||a.querySelector('.shot');return l?l.getAttribute('href'):''}
   var pool=[].slice.call(document.querySelectorAll('#m900 article.card, #m9000 article.card, #mint article.card'));
+  function metaOf(a){
+    var q=function(s){var e=a.querySelector(s);return e?e.textContent.replace(/\s+/g,' ').trim():''};
+    var u=keyOf(a); return {u:u,t:q('h3'),p:q('.price'),k:q('.kicker'),n:norm(u)};
+  }
+  function findCard(u){var n=norm(u),hit=null;pool.forEach(function(a){if(!hit&&norm(keyOf(a))===n)hit=a});return hit}
+  function isLiked(u){var n=norm(u);return liked.some(function(x){return x.n===n})}
   function paint(){
     var tb=document.querySelector('#tablike b'); if(tb) tb.textContent=liked.length;
-    var grid=document.getElementById('likegrid'); if(grid){
-      if(!liked.length){grid.innerHTML='<p class="empty">Todavía no has marcado ninguno. Pulsa el corazón en cualquier ficha y aparecerá aquí.</p>';}
-      else{
-        grid.innerHTML='';
-        pool.forEach(function(a){ if(liked.indexOf(keyOf(a))>-1){ var c=a.cloneNode(true); var b=c.querySelector('.like'); if(b) b.remove(); grid.appendChild(c);} });
-        [].slice.call(grid.querySelectorAll('.idx')).forEach(function(x,i){x.textContent=i+1});
-      }
+    pool.forEach(function(a){
+      var b=a.querySelector('.like'); if(!b)return;
+      var n=norm(keyOf(a)); var m=metaOf(a);
+      b.setAttribute('aria-pressed', isLiked(keyOf(a))?'true':'false');
+      liked.forEach(function(x){ if(x.n===n){ if(!x.t)x.t=m.t; if(!x.p)x.p=m.p; if(!x.k)x.k=m.k; x.u=m.u; } });
+    });
+    write(liked);
+    var grid=document.getElementById('likegrid'); if(!grid)return;
+    if(!liked.length){grid.innerHTML='<p class="empty">Todavía no has marcado ninguno. Pulsa el corazón en cualquier ficha y aparecerá aquí.</p>';}
+    else{
+      grid.innerHTML='';
+      liked.forEach(function(it){
+        var a=findCard(it.u);
+        if(a){var c=a.cloneNode(true);var lb=c.querySelector('.like');if(lb)lb.parentNode.removeChild(lb);grid.appendChild(c);}
+        else{
+          var d=document.createElement('article'); d.className='card gone';
+          d.innerHTML='<div class="info"><div class="kicker">'+(it.k||'Guardado en favoritos')+'</div><h3>'+(it.t||'Anuncio guardado')+'</h3>'+(it.p?'<div class="price">'+it.p+'</div>':'')+'<p>Ya no está en la lista de hoy, pero el enlace sigue guardado por si vuelve a aparecer.</p><a class="cta" href="'+it.u+'" target="_blank" rel="noopener">Abrir anuncio <span>↗</span></a></div>';
+          grid.appendChild(d);
+        }
+      });
+      [].slice.call(grid.querySelectorAll('.idx')).forEach(function(x,i){x.textContent=i+1});
     }
     var sel=document.querySelector('.switch button[aria-selected="true"]');
     if(sel && sel.dataset.m==='like'){ var bs=document.querySelectorAll('.nums b'); if(bs[0]) bs[0].textContent=liked.length; }
@@ -234,12 +265,13 @@ footer strong{color:var(--mint);font-weight:400}
     var b=document.createElement('button');
     b.type='button'; b.className='like'; b.innerHTML='&#9829;';
     b.setAttribute('aria-label','Me gusta'); b.title='Me gusta';
-    b.setAttribute('aria-pressed', liked.indexOf(k)>-1?'true':'false');
+    b.setAttribute('aria-pressed', isLiked(k)?'true':'false');
     b.addEventListener('click',function(ev){
       ev.preventDefault(); ev.stopPropagation();
       var on=b.getAttribute('aria-pressed')==='true';
       b.setAttribute('aria-pressed', on?'false':'true');
-      liked = on ? liked.filter(function(x){return x!==k}) : liked.concat([k]);
+      var n=norm(k);
+      liked = on ? liked.filter(function(x){return x.n!==n}) : liked.concat([metaOf(a)]);
       write(liked); paint();
     });
     a.appendChild(b);
